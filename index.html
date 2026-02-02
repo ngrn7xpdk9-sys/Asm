@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Just One Question ❤️</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #ffe6eb;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+h1 {
+  color: #d63384;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  z-index: 2;
+}
+
+button {
+  font-size: 22px;
+  padding: 12px 30px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: #adb5bd;
+  color: white;
+}
+
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 6s linear infinite;
+}
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💌</h1>
+
+<div class="buttons">
+  <button class="yes" onclick="startHearts()">YES ❤️</button>
+  <button class="no" onclick="startHearts()">NO 💔</button>
+</div>
+
+<script>
+let started = false;
+
+function startHearts() {
+  if (started) return;
+  started = true;
+
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (20 + Math.random() * 40) + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }, 120);
+}
+</script>
+
+</body>
+</html>
